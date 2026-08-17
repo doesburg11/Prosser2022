@@ -74,6 +74,48 @@ optimum, just less reliably and more slowly (§7.5.1 discusses why this
 model's assimilation looks different from Correlated Behaviours' — the
 two mechanisms operate in different causal spaces).
 
+## CLI verification (2026-08-17)
+
+The runs above were produced by calling `evolve()` directly from a Python
+one-liner. As a separate check, the same configurations were re-run
+through the actual packaged entry points anyone cloning the repo would
+use — `run_cb.py` and `run_es.py`, full argparse + CSV-writing path, not
+just the library function:
+
+```bash
+python run_cb.py --n-blocks 5 --block-size 5 --generations 4000 --eta 150 --d 3e-3 --with-learning --seed 1
+python run_cb.py --n-blocks 5 --block-size 5 --generations 4000 --eta 150 --d 3e-3 --no-learning  --seed 1
+python run_es.py --n-blocks 3 --block-size 4 --generations 1500 --m-envs 15 --eta 15 --d 1e-4 --with-learning --seed 1
+python run_es.py --n-blocks 3 --block-size 4 --generations 1500 --m-envs 15 --eta 15 --d 1e-4 --no-learning  --seed 1
+```
+
+| model | with learning | without learning | global optimum |
+|---|---|---|---|
+| Correlated Behaviours | **130.00** (exact) | 4.96 | 130.0 |
+| Environment Selection | 47.68 | 23.92 | 48.96 |
+
+These match the direct-library-call numbers above exactly (same seed, same
+config, deterministic RNG) — confirming the CLI wrapper itself, not just
+the underlying model code, reproduces correctly end to end. Test suite
+(27/27) was also passing at the time of this run.
+
+## Conclusions
+
+Across both models and both entry points (library calls and CLI), the
+thesis's central claim replicates cleanly: **learning that acts on
+genetically correlated traits relaxes the classical conditions for genetic
+assimilation and can produce fitness outcomes evolution alone does not
+reliably reach.** The two mechanisms are not interchangeable, though —
+Correlated Behaviours' direct route (learning re-expresses correlated
+behaviours together) produces a hard Optimizing Effect, landing exactly on
+the global optimum every time it was tried here, while Environment
+Selection's indirect route (learning only picks which environment to be
+in) produces a softer Expediting Effect — faster progress, not a
+guarantee. That distinction is itself the finding worth carrying forward:
+if the correlation-structure idea gets tested against the `PredPreyGrass`
+ERL Baldwin genome, which of these two causal routes it resembles will
+predict how strong an effect to expect.
+
 ## What this does and doesn't establish
 
 These runs are a correctness check on the implementation against the
