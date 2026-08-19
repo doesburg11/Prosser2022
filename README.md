@@ -7,8 +7,8 @@ A from-scratch replication of two computational models from:
 > and Computer Science.
 
 Nearly every prior model of the Baldwin effect — including [Hinton &
-Nowlan (1987)](https://github.com/doesburg11/BaldwinEffect) and [Ackley &
-Littman (1991)](https://github.com/doesburg11/EvolutionaryReinforcementLearning)
+Nowlan (1987)](https://github.com/doesburg11/HintonNowlan1987) and [Ackley &
+Littman (1991)](https://github.com/doesburg11/AckleyLittman1991)
 — treats behavioural/genetic traits as independent: each locus, each
 weight, is mutated and assimilated on its own. Prosser's thesis asks what
 changes when learning acts on *correlated groups* of traits instead, with
@@ -154,10 +154,10 @@ control, without a hard guarantee of optimality either way.
 
 ## Relation to other repos
 
-- [`BaldwinEffect`](https://github.com/doesburg11/BaldwinEffect) — Hinton
+- [`HintonNowlan1987`](https://github.com/doesburg11/HintonNowlan1987) — Hinton
   & Nowlan (1987), the theoretical precursor both this thesis and Ackley &
   Littman build on.
-- [`EvolutionaryReinforcementLearning`](https://github.com/doesburg11/EvolutionaryReinforcementLearning)
+- [`AckleyLittman1991`](https://github.com/doesburg11/AckleyLittman1991)
   — Ackley & Littman (1991), the per-agent genome/network architecture
   this thesis's correlation-structure question was originally motivated by
   (see that repo's README for the connection).
