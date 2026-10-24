@@ -162,7 +162,7 @@ control, without a hard guarantee of optimality either way.
   this thesis's correlation-structure question was originally motivated by
   (see that repo's README for the connection).
 - [`PredPreyGrass`](https://github.com/doesburg11/PredPreyGrass)'s
-  `predpreygrass/evolutionary/eco_evolutionary_erl_baldwin/` module is
+  `predpreygrass/evolutionary/discrete_space/eco_evolutionary_erl_baldwin/` module is
   where the *architecture* these ideas point toward gets pushed into a
   real multi-agent ecology, rather than a synthetic landscape. This repo
   is the faithful, standalone replication baseline — not a component of
