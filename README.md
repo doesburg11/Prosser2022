@@ -145,12 +145,14 @@ estimate for reproducing the published figures exactly.
 
 ## Results
 
-See [`RESULTS.md`](RESULTS.md). Summary: both models' headline qualitative
-findings reproduce cleanly at reduced scale — Correlated Behaviours
-reaches the exact global optimum and holds it, while its no-learning
-control stays noisy and well below optimum; Environment Selection shows
-learning reaching a high-fitness plateau far faster than its no-learning
-control, without a hard guarantee of optimality either way.
+See [`RESULTS.md`](RESULTS.md). Summary: both models' main qualitative
+findings appear at reduced scale, first with one seed and then (2026-12-17)
+with 30 seeds per condition, the number the thesis uses. Correlated
+Behaviours reached the global optimum in 30 of 30 runs with learning and in
+0 of 30 without. In Environment Selection, 30 of 30 runs with learning ended
+within 5% of the optimum, against 2 of 30 without, over the same short
+period. The thesis's own scale (larger problems, up to 250,000 generations)
+was not run, so its numbers are not checked.
 
 ## Relation to other repos
 
@@ -158,9 +160,8 @@ control, without a hard guarantee of optimality either way.
   & Nowlan (1987), the theoretical precursor both this thesis and Ackley &
   Littman build on.
 - [`AckleyLittman1991`](https://github.com/doesburg11/AckleyLittman1991)
-  — Ackley & Littman (1991), the per-agent genome/network architecture
-  this thesis's correlation-structure question was originally motivated by
-  (see that repo's README for the connection).
+  — Ackley & Littman (1991), a per-agent genome with two networks. The thesis cites
+  it once, in its literature review; its own models do not build on it.
 - [`PredPreyGrass`](https://github.com/doesburg11/PredPreyGrass)'s
   `predpreygrass/evolutionary/discrete_space/eco_evolutionary_erl_baldwin/` module is
   where the *architecture* these ideas point toward gets pushed into a

@@ -99,6 +99,30 @@ config, deterministic RNG) — confirming the CLI wrapper itself, not just
 the underlying model code, reproduces correctly end to end. Test suite
 (27/27) was also passing at the time of this run.
 
+## Repeat with 30 seeds (2026-12-17)
+
+The tables above come from one seed per condition; the thesis uses 30 runs. The same two
+reduced-scale comparisons were repeated with seeds 1-30 (not registered in advance):
+
+```bash
+OMP_NUM_THREADS=1 python check_seeds.py --seeds 30 --workers 30
+```
+
+| Model | Condition | Optimum | Final fitness, median (range) | Reached the optimum at some logged generation | At the optimum at the end | Within 5% of it at the end |
+|---|---|---|---|---|---|---|
+| Correlated Behaviours | with learning | 130.0 | 130.0 (124.0-130.0) | 30 of 30 | 26 of 30 | 30 of 30 |
+| Correlated Behaviours | without learning | 130.0 | 21.2 (5.0-84.2) | 0 of 30 | 0 of 30 | 0 of 30 |
+| Environment Selection | with learning | 48.96 | 47.7 (47.7-49.0) | 20 of 30 | 14 of 30 | 30 of 30 |
+| Environment Selection | without learning | 48.96 | 23.9 (8.1-49.0) | 6 of 30 | 1 of 30 | 2 of 30 |
+
+The one-seed pattern holds. With learning, Correlated Behaviours reached the optimum in every
+run, though not every run was exactly at it at the last logged generation. Without learning
+it was never reached in 4,000 generations; in the thesis the case without learning needs about
+130,000 generations to reach mostly *local* optima (Figure 6.5), so this comparison is about the
+same short period, not about what evolution can reach in the end. In Environment Selection the
+thesis finds that evolution without learning also reaches the optimum reliably when mutations
+are small enough, about seven times more slowly (Figure 7.7). That part was not tested here.
+
 ## Conclusions
 
 Across both models and both entry points (library calls and CLI), the
@@ -107,14 +131,15 @@ genetically correlated traits relaxes the classical conditions for genetic
 assimilation and can produce fitness outcomes evolution alone does not
 reliably reach.** The two mechanisms are not interchangeable, though —
 Correlated Behaviours' direct route (learning re-expresses correlated
-behaviours together) produces a hard Optimizing Effect, landing exactly on
-the global optimum every time it was tried here, while Environment
+behaviours together) produces a hard Optimizing Effect, reaching
+the global optimum in all 30 runs of the repeat above, while Environment
 Selection's indirect route (learning only picks which environment to be
 in) produces a softer Expediting Effect — faster progress, not a
-guarantee. That distinction is itself the finding worth carrying forward:
-if the correlation-structure idea gets tested against the `PredPreyGrass`
-ERL Baldwin genome, which of these two causal routes it resembles will
-predict how strong an effect to expect.
+guarantee. The thesis interprets the difference as a direct against an
+indirect causal route. The two models differ in more than that, so neither
+the thesis's runs nor these isolate the route as the cause. If the
+correlation-structure idea gets tested against the `PredPreyGrass` ERL
+Baldwin genome, it is worth noting which of the two routes it resembles.
 
 ## What this does and doesn't establish
 
